@@ -1,0 +1,24 @@
+{
+  "name": "brain-brawl",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Real-time authoritative 2-player competitive brain-game platform",
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "scripts": {
+    "dev": "node scripts/dev.mjs",
+    "dev:server": "npm run dev -w @brain-brawl/server",
+    "dev:web": "npm run dev -w @brain-brawl/web",
+    "build": "npm run build -w @brain-brawl/shared && npm run build -w @brain-brawl/server && npm run build -w @brain-brawl/web",
+    "typecheck": "npm run typecheck -w @brain-brawl/shared && npm run typecheck -w @brain-brawl/server && npm run typecheck -w @brain-brawl/web",
+    "test": "npm run test -w @brain-brawl/shared && npm run test -w @brain-brawl/server && npm run test -w @brain-brawl/web",
+    "test:e2e": "npx playwright test"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.65.1",
+    "typescript": "^5.9.3",
+    "vitest": "^5.1.2"
+  }
+}
